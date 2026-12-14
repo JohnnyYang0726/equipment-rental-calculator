@@ -12,7 +12,7 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from pypdf import PdfReader
 ROOT=Path(__file__).resolve().parent.parent
-parser=argparse.ArgumentParser();parser.add_argument('--output',type=Path,default=ROOT/'output/pdf/yongjie-employee-handbook-2026-11-06-v8.pdf');OUT=parser.parse_args().output;OUT.parent.mkdir(parents=True,exist_ok=True)
+parser=argparse.ArgumentParser();parser.add_argument('--output',type=Path,default=ROOT/'output/pdf/yongjie-employee-handbook-2026-12-14-v9.pdf');OUT=parser.parse_args().output;OUT.parent.mkdir(parents=True,exist_ok=True)
 pdfmetrics.registerFont(TTFont('CJK','C:/Windows/Fonts/msjh.ttc',subfontIndex=0))
 pdfmetrics.registerFont(TTFont('CJKB','C:/Windows/Fonts/msjhbd.ttc',subfontIndex=0))
 BLUE=colors.HexColor('#1745A6');NAVY=colors.HexColor('#132B4A');GREY=colors.HexColor('#526173');PALE=colors.HexColor('#EFF5FF')
@@ -41,10 +41,10 @@ def note(title,text):
 def decor(c,d):
  c.setTitle('永捷員工操作手冊 - 檢測、維修、租賃')
  c.setAuthor('永捷系統科技')
- c.setSubject('中央確認、複製成功提示、手機手動複製、保存與輸出')
+ c.setSubject('員工登入、助理與工程師作業、主管專屬權限、保存與輸出')
  c.setStrokeColor(colors.HexColor('#DAE3EF'));c.line(48,H-39,W-48,H-39)
  c.setFillColor(GREY);c.setFont('CJK',8.6);c.drawString(48,H-29,'永捷系統科技 | 員工操作手冊')
- c.drawRightString(W-48,H-29,'2026.11.06 / 第8版')
+ c.drawRightString(W-48,H-29,'2026.12.14 / 第9版')
  c.line(48,38,W-48,38);c.setFont('CJK',8.2);c.drawString(48,25,'內部操作指引，請勿當作客戶報價交付')
  c.drawRightString(W-48,25,f'{d.page} / 22')
  if d.page>2:
@@ -70,7 +70,7 @@ for label,url,lines in links:
 qrtable=Table([[Table([[v] for v in col],colWidths=[BODY/3-10],style=TableStyle([('ALIGN',(0,0),(-1,-1),'CENTER'),('LEFTPADDING',(0,0),(-1,-1),0),('RIGHTPADDING',(0,0),(-1,-1),0),('TOPPADDING',(0,0),(-1,-1),2),('BOTTOMPADDING',(0,0),(-1,-1),2)])) for col in cols]],colWidths=[BODY/3]*3)
 qrtable.setStyle(TableStyle([('VALIGN',(0,0),(-1,-1),'TOP'),('LEFTPADDING',(0,0),(-1,-1),0),('RIGHTPADDING',(0,0),(-1,-1),0)]))
 story.extend([qrtable,Spacer(1,8)])
-story.extend([Spacer(1,8),para('編製日期：2026年11月6日','small'),para('適用：檢測v2.1.5、維修v3.2.5、租賃v2.2.5','small'),para('本手冊使用教學範例，不含真實客戶資料或登入密碼。','small'),PageBreak(),Head('目錄與快速入口',styles['h1']),para('在PDF中點章節可跳頁；列印時也能依右側頁碼選印。','lead')])
+story.extend([Spacer(1,8),para('更新日期：2026年12月14日','small'),para('適用：檢測v2.1.6、維修v3.2.6、租賃v2.2.6','small'),para('本手冊使用教學範例，不含真實客戶資料或登入密碼。','small'),PageBreak(),Head('目錄與快速入口',styles['h1']),para('在PDF中點章節可跳頁；列印時也能依右側頁碼選印。','lead')])
 for n,item in enumerate(content,3):
  t=Table([[Paragraph(f'<link href="#p{n}" color="#1745A6">{esc(item["title"])}</link>',styles['toc']),para(str(n),'toc')]],colWidths=[BODY-35,35]);t.setStyle(TableStyle([('VALIGN',(0,0),(-1,-1),'TOP'),('ALIGN',(1,0),(1,0),'RIGHT'),('LINEBELOW',(0,0),(-1,-1),0.35,colors.HexColor('#E5EBF3')),('TOPPADDING',(0,0),(-1,-1),4),('BOTTOMPADDING',(0,0),(-1,-1),4)]));story.append(t)
 story.append(Spacer(1,12))
